@@ -1,22 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: Set the document title to the name of your application -->
-    <title>Lovable App</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
+    <title>Chaveiro Itacorubi</title>
+    <meta name="description" content="Chaveiro emergencial 24h em Florianópolis. Chegamos rápido e resolvemos sem danos." />
+    <meta name="theme-color" content="#22c55e" />
+    <link id="favicon" rel="icon" type="image/jpeg" href="./src/assets/logo.jpeg" />
+    <script type="module">
+      import logoUrl from "/src/assets/logo.jpeg";
 
-    <!-- TODO: Update og:title to match your application name -->
-    <meta property="og:title" content="Lovable App" />
-    <meta property="og:description" content="Lovable Generated Project" />
+      const link =
+        document.querySelector("link#favicon") ??
+        Object.assign(document.createElement("link"), { id: "favicon", rel: "icon" });
+
+      const img = new Image();
+      img.src = logoUrl;
+      img.onload = () => {
+        const size = 128;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        ctx.clearRect(0, 0, size, size);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(img, 0, 0, size, size);
+        ctx.restore();
+
+        link.type = "image/png";
+        link.href = canvas.toDataURL("image/png");
+        if (!link.isConnected) document.head.appendChild(link);
+      };
+    </script>
+
+    <meta property="og:title" content="Chaveiro Itacorubi" />
+    <meta property="og:description" content="Chaveiro emergencial 24h em Florianópolis. Chegamos rápido e resolvemos sem danos." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta property="og:image" content="./src/assets/logo.jpeg" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:image" content="./src/assets/logo.jpeg" />
   </head>
 
   <body>
